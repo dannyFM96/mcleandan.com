@@ -23,20 +23,17 @@ html,body{margin:0;height:100%;background:#04181a;color:#f3fbef;overflow:hidden;
 #go{font:inherit;font-size:20px;border:0;border-radius:27px;height:54px;padding:0 40px;background:#ffd37a;color:#1d1502;box-shadow:0 0 34px rgba(255,211,122,.42);cursor:pointer}
 #say{margin-top:14px;font-size:15px;color:#b9d6c6;min-height:20px;max-width:min(520px,84vw)}
 [hidden]{display:none!important}
-#turn{position:fixed;inset:0;display:none;place-content:center;justify-items:center;text-align:center;gap:16px;background:#04181a;font:400 22px Marcellus,Georgia,serif;z-index:3}
-#turn i{width:44px;height:76px;border:3px solid #ffd37a;border-radius:9px;animation:tn 2.4s ease-in-out infinite}@keyframes tn{0%,20%{transform:none}60%,100%{transform:rotate(90deg)}}
-@media (orientation:portrait) and (pointer:coarse){#turn{display:grid}}
-@media (prefers-reduced-motion:reduce){#turn i{animation:none;transform:rotate(90deg)}}
-</style>
+@media (prefers-reduced-motion:reduce){</style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Parallel, a golf game"></canvas>
 <div id="door"><h1><b>Par</b>allel</h1><p>Golf, on another plane.</p><div id="way"><div id="bar" role="progressbar" aria-label="Loading"><i></i></div><button id="go" hidden>Play</button></div><div id="say">Loading</div></div>
-<div id="turn"><i></i>Turn your phone sideways to play</div>
+<div id="edge" style="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
+<script>function edges(){const s=getComputedStyle(document.getElementById("edge"));return[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(parseFloat).join()}</script>
 <script src="index.js"></script>
 <script>
 (function(){
-const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23792580,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
+const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23796388,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
 const fail=(e)=>{console.error(e);$('#bar').hidden=true;$('#go').hidden=true;say('The game could not start in this browser. Try reloading the page, or an up to date Chrome, Edge, Firefox or Safari.')};
 const missing=Engine.getMissingFeatures({threads:false});if(missing.length)return fail(missing.join(', '));
 const total=Object.values(C.fileSizes||{}).reduce((a,b)=>a+b,0);
