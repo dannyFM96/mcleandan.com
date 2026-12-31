@@ -23,17 +23,25 @@ html,body{margin:0;height:100%;background:#04181a;color:#f3fbef;overflow:hidden;
 #go{font:inherit;font-size:20px;border:0;border-radius:27px;height:54px;padding:0 40px;background:#ffd37a;color:#1d1502;box-shadow:0 0 34px rgba(255,211,122,.42);cursor:pointer}
 #say{margin-top:14px;font-size:15px;color:#b9d6c6;min-height:20px;max-width:min(520px,84vw)}
 [hidden]{display:none!important}
+#kb{position:fixed;z-index:5;margin:0;padding:0;border:0;border-radius:0;background:none;color:transparent;caret-color:transparent;font-size:16px;opacity:.01;outline:0;-webkit-appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){</style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Parallel, a golf game"></canvas>
 <div id="door"><h1><b>Par</b>allel</h1><p>Golf, on another plane.</p><div id="way"><div id="bar" role="progressbar" aria-label="Loading"><i></i></div><button id="go" hidden>Play</button></div><div id="say">Loading</div></div>
+<input id="kb" hidden autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type here">
 <div id="edge" style="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
-<script>function edges(){const s=getComputedStyle(document.getElementById("edge"));return[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(parseFloat).join()}</script>
+<script>function edges(){const s=getComputedStyle(document.getElementById("edge"));return[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(parseFloat).join()}
+const kb=document.getElementById("kb"),tell=(k)=>window.padSay&&padSay(k,kb.value);
+function pad(x,y,w,h,most,v,fresh){kb.hidden=false;Object.assign(kb.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});kb.maxLength=most;if(fresh)kb.value=v;if(fresh&&!matchMedia("(pointer:coarse)").matches)kb.focus()}
+function nopad(){if(kb.hidden)return;kb.blur();kb.hidden=true;scrollTo(0,0);document.getElementById("canvas").focus()}
+kb.addEventListener("focus",()=>tell("focus"));kb.addEventListener("input",()=>tell("input"));kb.addEventListener("blur",()=>scrollTo(0,0));
+kb.addEventListener("keydown",(e)=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();tell("enter")}else if(e.key==="Escape")nopad()});
+for(const k of ["keyup","touchstart","touchend"])kb.addEventListener(k,(e)=>e.stopPropagation(),{passive:true});</script>
 <script src="index.js"></script>
 <script>
 (function(){
-const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23796388,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
+const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23799292,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
 const fail=(e)=>{console.error(e);$('#bar').hidden=true;$('#go').hidden=true;say('The game could not start in this browser. Try reloading the page, or an up to date Chrome, Edge, Firefox or Safari.')};
 const missing=Engine.getMissingFeatures({threads:false});if(missing.length)return fail(missing.join(', '));
 const total=Object.values(C.fileSizes||{}).reduce((a,b)=>a+b,0);
