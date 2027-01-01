@@ -42,7 +42,7 @@ for(const k of ["keyup","touchstart","touchend"])kb.addEventListener(k,(e)=>e.st
 <script src="index.js"></script>
 <script>
 (function(){
-const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23821300,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
+const C={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23832020,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=(s)=>document.querySelector(s),say=(t)=>{$('#say').textContent=t};
 const fail=(e)=>{console.error(e);$('#bar').hidden=true;$('#go').hidden=true;say('The game could not start in this browser. Try reloading the page, or an up to date Chrome, Edge, Firefox or Safari.')};
 const missing=Engine.getMissingFeatures({threads:false});if(missing.length)return fail(missing.join(', '));
 const total=Object.values(C.fileSizes||{}).reduce((a,b)=>a+b,0);
